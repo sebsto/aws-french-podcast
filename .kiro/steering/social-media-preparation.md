@@ -14,6 +14,13 @@ The user provides:
 - **Episode number** (required) — e.g. `378`
 - **Tone or angle** (optional) — e.g. "focus on S3 Files" or "mets en avant l'invité"
 
+## Important: Podcast URL
+
+The podcast website is **`https://podcast.stormacq.net`** (NOT `stormacq.com`).
+Episode link format: `https://podcast.stormacq.net/awsfr/episodes/{N}/index.html`
+
+Never use `stormacq.com/podcasts/...` — that domain is obsolete.
+
 ## Source Data
 
 For episode `{N}`, read these files to understand the content:
@@ -33,10 +40,10 @@ For episode `{N}`, read these files to understand the content:
 
 ## Image
 
-- **Local folder (try first)** : `/Users/stormacq/Library/CloudStorage/OneDrive-amazon.com/te/2026/10 - podcast/`
-  Images are inside subfolders named `{N} - <episode title>/` (e.g. `378 - serie ete episode 4/378.png`). List the directory to find the correct subfolder:
+- **Local folder (try first)** : `/Users/sst/kDrive/work/podcast/`
+  Images are inside subfolders named `{N} - <episode title>/` (e.g. `380 - ete 2026 - 6/380.png`). List the directory to find the correct subfolder:
   ```bash
-  ls "/Users/stormacq/Library/CloudStorage/OneDrive-amazon.com/te/2026/10 - podcast/" | grep "^{N} "
+  ls "/Users/sst/kDrive/work/podcast/" | grep "^{N} "
   ```
 - **S3 fallback** : `s3://podcast-stormacq-net/awsfr/img/{N}.png`
   ```bash
