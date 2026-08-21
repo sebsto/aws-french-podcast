@@ -131,6 +131,8 @@ export class PipelineStack extends cdk.Stack {
       ],
     });
 
+
+
     // Create EventBridge rule for pipeline failures
     const pipelineFailureRule = new events.Rule(this, 'PipelineFailureRule', {
       eventPattern: {
@@ -341,6 +343,42 @@ function handler(event) {
     new cdk.CfnOutput(this, 'BucketName', {
       value: websiteBucket.bucketName,
       description: 'S3 bucket name',
+    });
+
+    //
+    // CloudFront Cache Invalidation Stage (added to pipeline after distribution is defined)
+    //
+    const invalidateProject = new codebuild.PipelineProject(this, 'InvalidateProject', {
+      projectName: 'FrenchPodcastInvalidateCache',
+      buildSpec: codebuild.BuildSpec.fromObject({
+        version: '0.2',
+        phases: {
+          build: {
+            commands: [
+              `aws cloudfront create-invalidation --distribution-id ${distribution.distributionId} --paths "/*"`,
+            ],
+          },
+        },
+      }),
+      environment: {
+        buildImage: codebuild.LinuxBuildImage.STANDARD_7_0,
+      },
+    });
+
+    invalidateProject.addToRolePolicy(new iam.PolicyStatement({
+      actions: ['cloudfront:CreateInvalidation'],
+      resources: [`arn:aws:cloudfront::${this.account}:distribution/${distribution.distributionId}`],
+    }));
+
+    pipeline.addStage({
+      stageName: 'Invalidate',
+      actions: [
+        new codepipeline_actions.CodeBuildAction({
+          actionName: 'InvalidateCloudFrontCache',
+          project: invalidateProject,
+          input: buildOutput,
+        }),
+      ],
     });
 
     //
