@@ -16,7 +16,8 @@ MEDIA_PREFIX=awsfr/media
 IMG_PREFIX=awsfr/img
 
 # LOCAL_PODCAST=~/Documents/amazon/te/2025/10\ -\ podcast\ FR
-LOCAL_PODCAST=~/Library/CloudStorage/OneDrive-amazon.com/te/2026/10\ -\ podcast
+# LOCAL_PODCAST=~/Library/CloudStorage/OneDrive-amazon.com/te/2026/10\ -\ podcast
+LOCAL_PODCAST=~/kDrive/work/AWS/Podcast
 
 # check dependency on jq
 which jq > /dev/null
