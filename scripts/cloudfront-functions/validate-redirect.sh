@@ -35,6 +35,9 @@ check() {
 check "/"                                    "${NEW_DOMAIN}/awsfr/"
 check "/web/episodes/377/index.html"         "${NEW_DOMAIN}/awsfr/episodes/377/index.html"
 check "/web/podcasts/feed.xml"               "${NEW_DOMAIN}/awsfr/feed.xml"
+check "/web/podcasts/index.html"             "${NEW_DOMAIN}/awsfr/"
+check "/web/podcasts/"                       "${NEW_DOMAIN}/awsfr/"
+check "/web/podcasts"                        "${NEW_DOMAIN}/awsfr/"
 check "/media/378.mp3"                       "${NEW_DOMAIN}/awsfr/media/378.mp3"
 check "/img/378.png"                         "${NEW_DOMAIN}/awsfr/img/378.png"
 

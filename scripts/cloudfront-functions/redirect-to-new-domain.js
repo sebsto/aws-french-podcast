@@ -161,6 +161,7 @@
 //   curl -I https://francais.podcast.go-aws.com/                              # expect 301 -> https://podcast.stormacq.net/awsfr/
 //   curl -I https://francais.podcast.go-aws.com/web/episodes/377/index.html    # expect 301 -> https://podcast.stormacq.net/awsfr/episodes/377/index.html
 //   curl -I https://francais.podcast.go-aws.com/web/podcasts/feed.xml         # expect 301 -> https://podcast.stormacq.net/awsfr/feed.xml
+//   curl -I https://francais.podcast.go-aws.com/web/podcasts/index.html       # expect 301 -> https://podcast.stormacq.net/awsfr/
 //   curl -I https://francais.podcast.go-aws.com/media/378.mp3                 # expect 301 -> https://podcast.stormacq.net/awsfr/media/378.mp3
 //   curl -I https://francais.podcast.go-aws.com/img/378.png                   # expect 301 -> https://podcast.stormacq.net/awsfr/img/378.png
 //
@@ -175,6 +176,9 @@ function handler(event) {
   // (old site served it at /web/podcasts/feed.xml, new site serves it at /awsfr/feed.xml)
   if (uri.endsWith("/feed.xml") || uri === "/feed.xml") {
     newPath = "/awsfr/feed.xml";
+  // Old /web/podcasts/index.html was the episode listing — now served at the homepage
+  } else if (uri === "/web/podcasts/index.html" || uri === "/web/podcasts/" || uri === "/web/podcasts") {
+    newPath = "/awsfr/";
   } else if (uri.startsWith("/web/")) {
     newPath = "/awsfr/" + uri.substring(5);
   } else if (uri.startsWith("/media/")) {
