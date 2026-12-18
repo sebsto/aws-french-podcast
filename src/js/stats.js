@@ -53,20 +53,42 @@ async function loadAnalytics() {
   }
 }
 
+/**
+ * Last `days` calendar days ending at the latest date present in dailyDownloads
+ * (inclusive). Days without data count as 0. Returns [{date, downloads}].
+ */
+function lastNDays(dailyData, days) {
+  if (!dailyData.length) return [];
+  const byDate = new Map(dailyData.map(d => [d.date, d.downloads]));
+  const end = new Date(dailyData.map(d => d.date).sort().pop() + 'T00:00:00Z');
+  const out = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const date = new Date(end.getTime() - i * 86400000).toISOString().slice(0, 10);
+    out.push({ date, downloads: byDate.get(date) || 0 });
+  }
+  return out;
+}
+function sumDownloads(series) {
+  return series.reduce((s, d) => s + d.downloads, 0);
+}
 function renderKPIs(data) {
   const colors = getChartColors();
   const genDate = new Date(data.generatedAt);
   const dateStr = genDate.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long' });
 
   // Card 1: Downloads last 7 days + sparkline
-  document.getElementById('kpi-7d').textContent = formatNumber(data.summary.totalDownloads7d);
+  // Computed from the daily series; falls back to the precomputed summary if absent
+  const daily = data.dailyDownloads || [];
+  const last7 = lastNDays(daily, 7);
+  const last30 = lastNDays(daily, 30);
+  document.getElementById('kpi-7d').textContent = formatNumber(last7.length ? sumDownloads(last7) : data.summary.totalDownloads7d);
   document.getElementById('kpi-7d-date').textContent = `as of ${dateStr}`;
-  renderSparkline('spark-7d', data.dailyDownloads || [], colors);
+  renderSparkline('spark-7d', last7, colors);
 
   // Card 2: Downloads last 30 days + sparkline
-  document.getElementById('kpi-30d').textContent = formatNumber(data.summary.totalDownloads30d);
+  document.getElementById('kpi-30d').textContent = formatNumber(last30.length ? sumDownloads(last30) : data.summary.totalDownloads30d);
   document.getElementById('kpi-30d-date').textContent = `as of ${dateStr}`;
-  renderSparkline('spark-30d', data.dailyDownloads || [], colors);
+  renderSparkline('spark-30d', last30, colors);
 
   // Card 3: Current month downloads + monthly bars
   document.getElementById('kpi-month').textContent = formatNumber(data.summary.currentMonthDownloads);
