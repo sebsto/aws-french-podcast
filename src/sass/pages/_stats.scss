@@ -31,9 +31,13 @@
       margin-bottom: 0.75rem;
     }
 
-    &__spark, &__bars {
-      width: 100% !important;
-      height: 40px !important;
+    // Chart.js (responsive) sizes the canvas bitmap from this wrapper, so the
+    // wrapper must carry the fixed height; forcing the canvas size via CSS
+    // would stretch the bitmap and blur it.
+    &__chart {
+      position: relative;
+      width: 100%;
+      height: 40px;
     }
   }
 
