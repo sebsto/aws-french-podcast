@@ -635,6 +635,14 @@ def compute_analytics_json():
         for ep, count in top_episodes
     ]
 
+    # Titles for episodes present in dailyEpisodeDownloads (keeps the file small)
+    daily_episode_numbers = {
+        str(ep) for day in daily_episode_downloads_30d for ep in day['episodes']
+    }
+    episode_titles_out = {
+        ep: episode_titles[ep] for ep in sorted(daily_episode_numbers, key=int)
+        if ep in episode_titles
+    }
     # Top 20 countries
     top_countries = country_downloads.most_common(20)
     top_countries_arr = [
@@ -663,6 +671,7 @@ def compute_analytics_json():
         'topCountries': top_countries_arr,
         'dailyDownloads': daily_downloads_30d,
         'dailyEpisodeDownloads': daily_episode_downloads_30d,
+        'episodeTitles': episode_titles_out,
         'weeklyDownloads': weekly_downloads_list,
     }
 

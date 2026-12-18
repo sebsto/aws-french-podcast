@@ -25,7 +25,7 @@ class FakeS3:
 
 def test_daily_episode_downloads_sum_to_daily_downloads(monkeypatch):
     today = datetime.now(timezone.utc)
-    files = {}
+    files = {'analytics-state/episode-titles.json': {'380': 'T380', '379': 'T379', '100': 'T100', '1': 'unused'}}
     for i in range(40):
         d = (today - timedelta(days=i)).strftime('%Y-%m-%d')
         eps = {'380': 3 + i % 4, '379': 2, '100': i % 3}
@@ -41,4 +41,8 @@ def test_daily_episode_downloads_sum_to_daily_downloads(monkeypatch):
     assert [d['date'] for d in out['dailyEpisodeDownloads']] == [d['date'] for d in out['dailyDownloads']]
     for tot, per in zip(out['dailyDownloads'], out['dailyEpisodeDownloads']):
         assert sum(per['episodes'].values()) == tot['downloads']
+    seen = {ep for day in out['dailyEpisodeDownloads'] for ep in day['episodes']}
+    assert seen and seen <= set(out['episodeTitles'])
+    assert set(out['episodeTitles']) == seen
+    assert out['episodeTitles']['380'] == 'T380'
     print(json.dumps(out['dailyEpisodeDownloads'][:2]), len(json.dumps(out['dailyEpisodeDownloads'])))

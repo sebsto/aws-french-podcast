@@ -304,7 +304,11 @@ function computeTopEpisodes30d(data) {
   });
   const titles = new Map((data.episodeDownloads || []).map(e => [e.episode, e.title]));
   return [...totals.entries()]
-    .map(([episode, downloads]) => ({ episode, title: titles.get(episode) || '', downloads }))
+    .map(([episode, downloads]) => ({
+      episode,
+      title: (data.episodeTitles && data.episodeTitles[String(episode)]) || titles.get(episode) || '',
+      downloads,
+    }))
     .sort((a, b) => b.downloads - a.downloads || b.episode - a.episode)
     .slice(0, 25);
 }
