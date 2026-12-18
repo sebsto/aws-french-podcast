@@ -286,6 +286,62 @@ function renderTopEpisodes(data) {
   });
 }
 
+/**
+ * Per-episode downloads over the same 30-day window as the "last 30 days" KPI
+ * (lastNDays on dailyDownloads). Requires data.dailyEpisodeDownloads:
+ * [{date: 'YYYY-MM-DD', episodes: {'<episode>': <downloads>}}].
+ * Returns null when that field is absent.
+ */
+function computeTopEpisodes30d(data) {
+  if (!Array.isArray(data.dailyEpisodeDownloads)) return null;
+  const window = new Set(lastNDays(data.dailyDownloads || [], 30).map(d => d.date));
+  const totals = new Map();
+  data.dailyEpisodeDownloads.forEach(day => {
+    if (!window.has(day.date)) return;
+    Object.entries(day.episodes || {}).forEach(([ep, count]) => {
+      totals.set(Number(ep), (totals.get(Number(ep)) || 0) + count);
+    });
+  });
+  const titles = new Map((data.episodeDownloads || []).map(e => [e.episode, e.title]));
+  return [...totals.entries()]
+    .map(([episode, downloads]) => ({ episode, title: titles.get(episode) || '', downloads }))
+    .sort((a, b) => b.downloads - a.downloads || b.episode - a.episode)
+    .slice(0, 25);
+}
+function renderTopEpisodes30d(data) {
+  const colors = getChartColors();
+  const ctx = document.getElementById('chart-top-episodes-30d');
+  if (!ctx) return;
+  const episodes = computeTopEpisodes30d(data);
+  if (!episodes || !episodes.length) {
+    document.getElementById('top-episodes-30d-container').classList.add('d-none');
+    document.getElementById('top-episodes-30d-empty').classList.remove('d-none');
+    return;
+  }
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: episodes.map(e => `Ep ${e.episode}${e.title ? ' - ' + e.title.substring(0, 30) : ''}`),
+      datasets: [{
+        label: 'Downloads',
+        data: episodes.map(e => e.downloads),
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
+        borderWidth: 1,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: colors.text }, grid: { color: colors.grid }, beginAtZero: true },
+        y: { ticks: { color: colors.text, font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+}
 function renderCountries(data) {
   const tbody = document.querySelector('#table-countries tbody');
   if (!tbody || !data.topCountries) return;
@@ -351,6 +407,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderKPIs(data);
   renderMonthlyDownloads(data);
   renderMonthlyListeners(data);
+  renderTopEpisodes30d(data);
   renderTopEpisodes(data);
   renderCountries(data);
   renderOP3Comparison(data);

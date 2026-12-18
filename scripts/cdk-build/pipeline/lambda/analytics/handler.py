@@ -581,6 +581,13 @@ def compute_analytics_json():
         if day['date'] >= thirty_days_ago
     ]
 
+    # Per-episode daily downloads, same window and source as dailyDownloads,
+    # so per-episode values sum to the daily total for each date.
+    daily_episode_downloads_30d = [
+        {'date': day['date'], 'episodes': {str(ep): c for ep, c in day.get('episodes', {}).items()}}
+        for day in all_daily
+        if day['date'] >= thirty_days_ago
+    ]
     # Weekly downloads (last 5 weeks, oldest first)
     weekly_downloads_list = []
     for i in range(5):
@@ -655,6 +662,7 @@ def compute_analytics_json():
         'episodeDownloads': episode_downloads_arr,
         'topCountries': top_countries_arr,
         'dailyDownloads': daily_downloads_30d,
+        'dailyEpisodeDownloads': daily_episode_downloads_30d,
         'weeklyDownloads': weekly_downloads_list,
     }
 

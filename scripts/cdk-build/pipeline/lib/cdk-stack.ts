@@ -389,10 +389,12 @@ function handler(event) {
     const analyticsLambda = new lambda.Function(this, 'AnalyticsProcessor', {
       functionName: 'podcast-analytics-processor',
       runtime: lambda.Runtime.PYTHON_3_12,
+      architecture: lambda.Architecture.ARM_64,
       handler: 'handler.main',
       code: lambda.Code.fromAsset('./lambda/analytics', {
         bundling: {
           image: lambda.Runtime.PYTHON_3_12.bundlingImage,
+          platform: 'linux/arm64',
           command: [
             'bash', '-c',
             'pip install -r requirements.txt -t /asset-output && cp -au . /asset-output',
