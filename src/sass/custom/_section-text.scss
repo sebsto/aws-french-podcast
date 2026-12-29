@@ -1,4 +1,12 @@
 .section-text {
+  .section-text__heading {
+    margin: 0 0 1.5rem;
+    line-height: 1.2;
+  }
+  .section-text__lead {
+    margin: 0 0 1rem;
+    line-height: 1.4;
+  }
   .logo-badge {
     transition: all 0.3s ease;
     text-decoration: none;
@@ -17,7 +25,7 @@
 
   .section-text__icon {
     flex-shrink: 0;
-    width: 5rem;
-    height: 5rem;
+    width: 4rem;
+    height: 4rem;
   }
 }
