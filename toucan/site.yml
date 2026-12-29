@@ -2,13 +2,14 @@
 # this one is replaced by the --base-url parameter at generation time
 # baseUrl: "https://francais.podcast.go-aws.com/web"
 
-name: "Le podcast 🎙️ AWS ☁️ en 🇫🇷"
-description: "Restez informé des dernières actualités et des insights AWS pour les développeurs, où que vous soyez, quand vous le souhaitez."
+name: "Le cloud en français"
+description: "Restez informé des dernières actualités et des meilleures pratiques du cloud pour les développeurs, où que vous soyez, quand vous le souhaitez."
 language: "fr"
 dark_mode: "Mode sombre"
 
 # data appearing in the footer
-copyright_year: "2019-2026"
+copyright_legacy: "© 2019-2026 Amazon Web Services, Inc. or its affiliates. All rights reserved."
+copyright_current: "© 2027 Stormacq Consulting. All rights reserved."
 french_podcast_url: "https://podcast.stormacq.net"
 developers_podcast_url: "https://developers.podcast.go-aws.com"
 youtube: "https://www.youtube.com/playlist?list=PLZ_TUMnTqfu9lG7nh_3VHJ1iM2q9grWvd"
@@ -28,7 +29,7 @@ sources:
 podcast_description: 
    title: "C'est quoi ?"
    subtitle: "Tout ce qui compte pour les développeurs cloud."
-   text: "Le podcast 🎙️ AWS ☁️ en 🇫🇷 est votre source d'information incontournable pour tout ce qui concerne le développement et déploiement sur AWS. Il offre des perscpectives, des conseils et des mises à jour pour les professionels de tous niveaux. Animé par des experts de la communauté AWS, chaque épisode explore en profondeur les derniers outils, les meilleures pratiques et des histoires de réussite pour vous aider à concevoir, innover et évoluer en toute confiance sur le cloud AWS. Que vous vous intéressiez à l'architecture serverless, au machine learning ou aux stratégies DevOps, ce podcast vous tient informé et inspiré grâce à des conseils pratiques et des discussions captivantes. Abonnez-vous et restez à la pointe dans le monde en constante évolution du développement cloud !"
+   text: "Le cloud en français est votre source d'information incontournable pour tout ce qui concerne le développement et le déploiement dans le cloud. Il offre des perspectives, des conseils et des mises à jour pour les professionnels de tous niveaux. Animé par des experts de la communauté, chaque épisode explore en profondeur les derniers outils, les meilleures pratiques et des histoires de réussite pour vous aider à concevoir, innover et évoluer en toute confiance sur le cloud. Que vous vous intéressiez à l'architecture serverless, au machine learning ou aux stratégies DevOps, ce podcast vous tient informé et inspiré grâce à des conseils pratiques et des discussions captivantes. Abonnez-vous et restez à la pointe dans le monde en constante évolution du développement cloud !"
 
 builder_id:
   url: "https://profile.aws.amazon.com/"

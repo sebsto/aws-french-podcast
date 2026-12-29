@@ -1,6 +1,6 @@
 
-This is the source code for [the Frenchs Podcast](https://francais.podcast.go-aws.com/web/index.html)
-at [https://francais.podcast.go-aws.com/web/index.html](https://francais.podcast.go-aws.com/web/index.html).
+This is the source code for [Le cloud en français](https://podcast.stormacq.net/awsfr/index.html)
+at [https://podcast.stormacq.net/awsfr/index.html](https://podcast.stormacq.net/awsfr/index.html).
 
 This project uses NodeJS, Webpack, and SaSS to generate the build directory. Then, we use the [Toucan static web site generator](https://github.com/toucansites/toucan) to build the final web site with actual content.
 
@@ -57,7 +57,7 @@ make prod
 
 Then, copy the content of the `./dist` directory to your web server.
 
-In the context of this project, a `git commit && git push` will trigger the build and deployment on the AWS podcast website at [https://francais.podcast.go-aws.com/web/index.html](https://francais.podcast.go-aws.com/web/index.html)
+In the context of this project, a `git commit && git push` will trigger the build and deployment on the podcast website at [https://podcast.stormacq.net/awsfr/index.html](https://podcast.stormacq.net/awsfr/index.html)
 
 ## Update the build and deploy pipeline 
 
