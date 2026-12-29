@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="3000" height="3000">
+  <title>Le podcast qui parle du cloud en français</title>
+  <defs>
+    <clipPath id="cloudClip"><rect x="0" y="0" width="1024" height="597"/></clipPath>
+  </defs>
+  <!-- background -->
+  <rect width="1024" height="1024" fill="#315881"/>
+  <!-- cloud -->
+  <g fill="#D6E2EF" clip-path="url(#cloudClip)">
+    <circle cx="360" cy="440" r="160"/>
+    <circle cx="545" cy="340" r="185"/>
+    <circle cx="680" cy="460" r="140"/>
+    <rect x="360" y="430" width="320" height="170"/>
+  </g>
+  <!-- microphone body -->
+  <rect x="350" y="262" width="325" height="480" rx="162" fill="#315881"/>
+  <!-- fills the gap between capsule and stand so no cloud shows through -->
+  <rect x="349" y="424" width="327" height="190" fill="#315881"/>
+  <rect x="390" y="307" width="245" height="361" rx="122" fill="#D6E2EF"/>
+  <rect x="427" y="352" width="170" height="306" rx="85" fill="#2A4E73"/>
+  <!-- grille slits (mirrored) -->
+  <g fill="#D6E2EF">
+    <g id="l">
+      <rect x="427" y="438" width="75" height="11" rx="5.5"/>
+      <rect x="427" y="465" width="75" height="11" rx="5.5"/>
+      <rect x="427" y="492" width="75" height="11" rx="5.5"/>
+      <rect x="427" y="519" width="75" height="11" rx="5.5"/>
+      <rect x="427" y="546" width="75" height="11" rx="5.5"/>
+      <rect x="427" y="573" width="75" height="11" rx="5.5"/>
+    </g>
+    <use href="#l" transform="translate(1024 0) scale(-1 1)"/>
+  </g>
+  <!-- stand -->
+  <g fill="none" stroke="#223C57" stroke-linecap="round">
+    <path d="M333 515 V590 A179 179 0 0 0 691 590 V515" stroke-width="32"/>
+    <path d="M380 535 V580 A132 132 0 0 0 644 580 V535" stroke-width="22"/>
+  </g>
+  <rect x="483" y="760" width="60" height="68" fill="#223C57"/>
+  <path d="M415 862 C420 840 440 828 465 828 H561 C586 828 606 840 611 862 Z" fill="#223C57"/>
+</svg>
