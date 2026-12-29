@@ -12,7 +12,7 @@ describe('Podcast Processor Infrastructure', () => {
 
   beforeEach(() => {
     app = new cdk.App();
-    const env = { account: '533267385481', region: 'eu-central-1' };
+    const env = { account: '226945380156', region: 'eu-central-1' };
     
     iamStack = new PodcastProcessorIamStack(app, 'TestIamStack', { env });
     eventStack = new PodcastProcessorEventStack(app, 'TestEventStack', { env });

@@ -226,7 +226,7 @@ If automated tests fail, you can manually verify the integration:
 ### 1. Upload Test File
 
 ```bash
-echo '{"jobName":"episode-999","accountId":"533267385481","results":{"transcripts":[{"transcript":"Test transcription"}],"items":[]},"status":"COMPLETED"}' > test-transcription.json
+echo '{"jobName":"episode-999","accountId":"226945380156","results":{"transcripts":[{"transcript":"Test transcription"}],"items":[]},"status":"COMPLETED"}' > test-transcription.json
 
 aws s3 cp test-transcription.json \
   s3://aws-french-podcast-media/text/999-transcribe.json \

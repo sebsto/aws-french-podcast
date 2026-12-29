@@ -1,3 +1,5 @@
+> **Historical record.** The values below (account 533267385481, knowledge base OT4JU2FZZF) describe the former deployment in the old account. The CDK app now targets account 226945380156; nothing from this list exists there until `cdk deploy` is run.
+
 # Bedrock Knowledge Base Deployment Summary
 
 ## ✅ Successfully Deployed
