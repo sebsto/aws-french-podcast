@@ -157,7 +157,7 @@ export class PipelineStack extends cdk.Stack {
     }));
 
     //
-    // Scheduled Pipeline Triggers (Wednesday & Friday at 5am UTC)
+    // Scheduled Pipeline Triggers (Friday at 5am UTC)
     //
     // There is no L2 construct for scheduler yet
     // https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_scheduler-readme.html
@@ -187,23 +187,6 @@ export class PipelineStack extends cdk.Stack {
       },
       name: 'french-podcast-friday-pipeline',
       description: 'Triggers the French Podcast pipeline every Friday at 5am UTC',
-      state: 'ENABLED',
-    });
-
-    // Wednesday schedule - triggers pipeline every Wednesday at 5am UTC
-    new scheduler.CfnSchedule(this, 'PAEFWednesdayPipelineSchedule', {
-      flexibleTimeWindow: {
-        mode: 'OFF'
-      },
-      scheduleExpression: 'cron(0 5 ? * WED *)',
-      scheduleExpressionTimezone: 'UTC',
-      target: {
-        arn: pipeline.pipelineArn,
-        roleArn: schedulerRole.roleArn,
-        input: JSON.stringify({}),
-      },
-      name: 'french-podcast-wednesday-pipeline',
-      description: 'Triggers the French Podcast pipeline every Wednesday at 5am UTC',
       state: 'ENABLED',
     });
 
