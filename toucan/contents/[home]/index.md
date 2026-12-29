@@ -5,4 +5,4 @@ views:
     html: "pages.home"
 ---
 
-Restez informés sur les dernières tendances et nouveautés du cloud, où que vous soyez, quand vous le voulez.
+Restez informés sur les dernières tendances et nouveautés d'AWS et du cloud, où que vous soyez, quand vous le voulez.

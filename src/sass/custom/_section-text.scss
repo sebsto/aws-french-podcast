@@ -3,17 +3,21 @@
     transition: all 0.3s ease;
     text-decoration: none;
     outline: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
 
     &:hover,
     &:focus,
     &:active {
       text-decoration: underline;
+      background-color: var(--bs-tertiary-bg);
     }
   }
 
   .section-text__icon {
     flex-shrink: 0;
-    width: 4rem;
-    height: 4rem;
+    width: 5rem;
+    height: 5rem;
   }
 }

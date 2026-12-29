@@ -14,8 +14,11 @@
   }
 
   .header__logo {
-    width: 3rem;
-    height: 1.8125rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    [data-bs-theme='dark'] & {
+      filter: invert(1);
+    }
   }
 
   .form-switch * {
