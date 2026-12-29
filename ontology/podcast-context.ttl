@@ -1,0 +1,109 @@
+@prefix pod:  <https://podcast.stormacq.net/awsfr#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://podcast.stormacq.net/awsfr> a owl:Ontology ;
+    rdfs:label "Le cloud en français - Podcast Ontology" ;
+    rdfs:comment "Vocabulary derived from the RSS feed https://podcast.stormacq.net/awsfr/feed.xml: the podcast channel, its episodes, host, guests, audio enclosures, images, show-notes links and categories." ;
+    owl:versionInfo "2.0.0" .
+
+############################################################
+# CLASSES
+############################################################
+
+pod:Podcast a owl:Class ; rdfs:label "Podcast" ; rdfs:comment "The RSS channel: the show itself." .
+pod:Episode a owl:Class ; rdfs:label "Episode" ; rdfs:comment "An RSS item: one published episode." .
+pod:Host a owl:Class ; rdfs:label "Host" ; rdfs:comment "The person in aws:host and itunes:author / itunes:owner." .
+pod:Guest a owl:Class ; rdfs:label "Guest" ; rdfs:comment "A person in an aws:guest element." .
+pod:AudioFile a owl:Class ; rdfs:label "Audio File" ; rdfs:comment "The MP3 in an episode's enclosure element." .
+pod:Image a owl:Class ; rdfs:label "Image" ; rdfs:comment "An itunes:image, either podcast artwork or an episode image." .
+pod:Link a owl:Class ; rdfs:label "Link" ; rdfs:comment "A reference link listed in an episode's show notes (content:encoded)." .
+pod:Category a owl:Class ; rdfs:label "Category" ; rdfs:comment "An itunes:category of the podcast or an aws:categories entry of an episode." .
+
+############################################################
+# OBJECT PROPERTIES (relationships)
+############################################################
+
+pod:hasEpisode a owl:ObjectProperty ; rdfs:label "has episode" ; rdfs:domain pod:Podcast ; rdfs:range pod:Episode .
+pod:partOfPodcast a owl:ObjectProperty ; rdfs:label "part of podcast" ; rdfs:domain pod:Episode ; rdfs:range pod:Podcast .
+pod:podcastHost a owl:ObjectProperty ; rdfs:label "podcast host" ; rdfs:domain pod:Podcast ; rdfs:range pod:Host .
+pod:hostedBy a owl:ObjectProperty ; rdfs:label "hosted by" ; rdfs:domain pod:Episode ; rdfs:range pod:Host .
+pod:hasGuest a owl:ObjectProperty ; rdfs:label "has guest" ; rdfs:domain pod:Episode ; rdfs:range pod:Guest .
+pod:appearsIn a owl:ObjectProperty ; rdfs:label "appears in" ; rdfs:domain pod:Guest ; rdfs:range pod:Episode .
+pod:hasAudio a owl:ObjectProperty ; rdfs:label "has audio file" ; rdfs:domain pod:Episode ; rdfs:range pod:AudioFile .
+pod:hasImage a owl:ObjectProperty ; rdfs:label "has image" ; rdfs:domain pod:Episode ; rdfs:range pod:Image .
+pod:podcastHasImage a owl:ObjectProperty ; rdfs:label "podcast has image" ; rdfs:domain pod:Podcast ; rdfs:range pod:Image .
+pod:hasLink a owl:ObjectProperty ; rdfs:label "has link" ; rdfs:domain pod:Episode ; rdfs:range pod:Link .
+pod:hasCategory a owl:ObjectProperty ; rdfs:label "has category" ; rdfs:domain pod:Episode ; rdfs:range pod:Category .
+pod:podcastHasCategory a owl:ObjectProperty ; rdfs:label "podcast has category" ; rdfs:domain pod:Podcast ; rdfs:range pod:Category .
+
+############################################################
+# IDENTIFIERS (one per class, declared on the class itself)
+############################################################
+
+pod:podcastId a owl:DatatypeProperty ; rdfs:label "Podcast identifier" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:episodeId a owl:DatatypeProperty ; rdfs:label "Episode identifier (RSS guid, for example 382.mp3)" ; rdfs:domain pod:Episode ; rdfs:range xsd:string .
+pod:hostId a owl:DatatypeProperty ; rdfs:label "Host identifier" ; rdfs:domain pod:Host ; rdfs:range xsd:string .
+pod:guestId a owl:DatatypeProperty ; rdfs:label "Guest identifier" ; rdfs:domain pod:Guest ; rdfs:range xsd:string .
+pod:audioFileId a owl:DatatypeProperty ; rdfs:label "Audio file identifier" ; rdfs:domain pod:AudioFile ; rdfs:range xsd:string .
+pod:imageId a owl:DatatypeProperty ; rdfs:label "Image identifier" ; rdfs:domain pod:Image ; rdfs:range xsd:string .
+pod:linkId a owl:DatatypeProperty ; rdfs:label "Link identifier" ; rdfs:domain pod:Link ; rdfs:range xsd:string .
+pod:categoryId a owl:DatatypeProperty ; rdfs:label "Category identifier" ; rdfs:domain pod:Category ; rdfs:range xsd:string .
+
+############################################################
+# NAMES (`name` on every class except Episode, which uses `title`)
+############################################################
+
+pod:name a owl:DatatypeProperty ; rdfs:label "name" ;
+    rdfs:domain pod:Podcast , pod:Host , pod:Guest , pod:AudioFile , pod:Image , pod:Link , pod:Category ;
+    rdfs:range xsd:string .
+pod:title a owl:DatatypeProperty ; rdfs:label "title (rss title / itunes:title)" ; rdfs:domain pod:Episode ; rdfs:range xsd:string .
+
+############################################################
+# ATTRIBUTES
+############################################################
+
+# Podcast (channel)
+pod:podcastDescription a owl:DatatypeProperty ; rdfs:label "description" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:copyright a owl:DatatypeProperty ; rdfs:label "copyright" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:language a owl:DatatypeProperty ; rdfs:label "language" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:websiteUrl a owl:DatatypeProperty ; rdfs:label "website URL" ; rdfs:domain pod:Podcast ; rdfs:range xsd:anyURI .
+pod:feedUrl a owl:DatatypeProperty ; rdfs:label "feed URL" ; rdfs:domain pod:Podcast ; rdfs:range xsd:anyURI .
+pod:lastBuildDate a owl:DatatypeProperty ; rdfs:label "last build date" ; rdfs:domain pod:Podcast ; rdfs:range xsd:dateTime .
+pod:podcastSubtitle a owl:DatatypeProperty ; rdfs:label "subtitle (itunes:subtitle)" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:podcastSummary a owl:DatatypeProperty ; rdfs:label "summary (itunes:summary)" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:podcastType a owl:DatatypeProperty ; rdfs:label "podcast type (itunes:type, for example episodic)" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:podcastExplicit a owl:DatatypeProperty ; rdfs:label "explicit" ; rdfs:domain pod:Podcast ; rdfs:range xsd:boolean .
+pod:ownerName a owl:DatatypeProperty ; rdfs:label "owner name (itunes:owner)" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+pod:ownerEmail a owl:DatatypeProperty ; rdfs:label "owner email (itunes:owner)" ; rdfs:domain pod:Podcast ; rdfs:range xsd:string .
+
+# Episode (item)
+pod:episodeNumber a owl:DatatypeProperty ; rdfs:label "episode number (itunes:episode)" ; rdfs:domain pod:Episode ; rdfs:range xsd:integer .
+pod:description a owl:DatatypeProperty ; rdfs:label "description" ; rdfs:domain pod:Episode ; rdfs:range xsd:string .
+pod:showNotesHtml a owl:DatatypeProperty ; rdfs:label "show notes HTML (content:encoded)" ; rdfs:domain pod:Episode ; rdfs:range xsd:string .
+pod:publicationDate a owl:DatatypeProperty ; rdfs:label "publication date (pubDate)" ; rdfs:domain pod:Episode ; rdfs:range xsd:dateTime .
+pod:duration a owl:DatatypeProperty ; rdfs:label "duration (itunes:duration, HH:MM:SS)" ; rdfs:domain pod:Episode ; rdfs:range xsd:string .
+pod:episodeUrl a owl:DatatypeProperty ; rdfs:label "episode page URL (link)" ; rdfs:domain pod:Episode ; rdfs:range xsd:anyURI .
+pod:episodeExplicit a owl:DatatypeProperty ; rdfs:label "explicit" ; rdfs:domain pod:Episode ; rdfs:range xsd:boolean .
+pod:episodeSubtitle a owl:DatatypeProperty ; rdfs:label "subtitle (itunes:subtitle)" ; rdfs:domain pod:Episode ; rdfs:range xsd:string .
+
+# Guest (aws:guest-name is `name`)
+pod:guestTitle a owl:DatatypeProperty ; rdfs:label "guest title (aws:guest-title)" ; rdfs:domain pod:Guest ; rdfs:range xsd:string .
+pod:guestLink a owl:DatatypeProperty ; rdfs:label "guest profile link (aws:guest-link)" ; rdfs:domain pod:Guest ; rdfs:range xsd:anyURI .
+pod:guestDisplay a owl:DatatypeProperty ; rdfs:label "guest display HTML (aws:guest-display)" ; rdfs:domain pod:Guest ; rdfs:range xsd:string .
+
+# Host
+pod:hostEmail a owl:DatatypeProperty ; rdfs:label "host email" ; rdfs:domain pod:Host ; rdfs:range xsd:string .
+
+# AudioFile (enclosure)
+pod:audioUrl a owl:DatatypeProperty ; rdfs:label "audio URL (enclosure url)" ; rdfs:domain pod:AudioFile ; rdfs:range xsd:anyURI .
+pod:sizeBytes a owl:DatatypeProperty ; rdfs:label "size in bytes (enclosure length)" ; rdfs:domain pod:AudioFile ; rdfs:range xsd:integer .
+pod:mimeType a owl:DatatypeProperty ; rdfs:label "MIME type (enclosure type)" ; rdfs:domain pod:AudioFile ; rdfs:range xsd:string .
+
+# Image
+pod:imageUrl a owl:DatatypeProperty ; rdfs:label "image URL (itunes:image href)" ; rdfs:domain pod:Image ; rdfs:range xsd:anyURI .
+
+# Link
+pod:linkUrl a owl:DatatypeProperty ; rdfs:label "link URL" ; rdfs:domain pod:Link ; rdfs:range xsd:anyURI .
