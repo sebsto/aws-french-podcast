@@ -96,7 +96,7 @@ export class PipelineStack extends cdk.Stack {
         new codepipeline_actions.CodeStarConnectionsSourceAction({
           actionName: 'GitHub_Source',
           owner: 'sebsto', 
-          repo: 'aws-french-podcast', 
+          repo: 'podcast-cloud-french',
           branch: 'main', 
           connectionArn: getGithubConnectionArn(this),
           codeBuildCloneOutput: true,
