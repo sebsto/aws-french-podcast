@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────
-# Podcast AWS en Français — Audience Statistics
+# Le cloud en français — Audience Statistics
 #
 # Extracts MP3 downloads from CloudFront logs, filters bots,
 # generates per-month JSON files, prints trend.
@@ -252,7 +252,7 @@ END {
     ssort(mons, nm)
 
     printf "\n========================================================================\n"
-    printf "  PODCAST AWS EN FRANÇAIS — AUDIENCE STATISTICS\n"
+    printf "  LE CLOUD EN FRANÇAIS — AUDIENCE STATISTICS\n"
     printf "========================================================================\n\n"
 
     # 12-month trend

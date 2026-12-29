@@ -4,75 +4,58 @@
         <div class="row justify-content-between py-5 py-md-8">
           <div class="col-12 col-md-6 col-lg-5">
 
-            <h2 class="fw-bold mb-5">{{site.podcast_description.title}}</h2>
+            <h2 class="section-text__heading fw-bold">{{site.podcast_description.title}}</h2>
 
-            <h4 class="fw-medium mb-3">{{site.podcast_description.subtitle}}</h4>
+            <h4 class="section-text__lead fw-medium">{{site.podcast_description.subtitle}}</h4>
 
             <p class="mb-0">{{site.podcast_description.text}}</p>
 
           </div>
 
-          <div class="col-12 col-md-6 pt-4 pt-md-0">
+          <div class="col-12 col-md-6 pt-5 pt-md-0 section-text__sources">
 
-            <h4 class="fw-medium mb-5">{{site.sources.title}}</h4>
+            <h2 class="section-text__heading fw-bold">{{site.sources.title}}</h2>
 
-            <div class="row row-gap-4 mb-5">
-              <div class="col-6">
+            <div class="section-text__tiles">
                 <a href="{{site.sources.amazon_music}}" target="_blank" class="logo-badge text-body-emphasis">
-                  <div class="d-flex align-items-center column-gap-3">
+                  <div class="d-flex align-items-center column-gap-3 column-gap-lg-4 w-100">
                     <svg class="section-text__icon">
                       <use xlink:href="{{baseUrl}}/images/amazon-music.svg#amazon-music"></use>
                     </svg>
-                    <p class="mb-0">Amazon Music</p>
+                    <p class="mb-0 section-text__label fw-medium text-nowrap">Amazon Music</p>
                   </div>
                 </a>
-              </div>
 
-              <div class="col-6">
                 <a href="{{site.sources.apple_podcast}}" target="_blank" class="logo-badge text-body-emphasis">
-                  <div class="d-flex align-items-center column-gap-3">
+                  <div class="d-flex align-items-center column-gap-3 column-gap-lg-4 w-100">
                     <svg class="section-text__icon">
                       <use xlink:href="{{baseUrl}}/images/apple-podcast.svg#apple-podcast"></use>
                     </svg>
-                    <p class="mb-0">Apple Podcast</p>
+                    <p class="mb-0 section-text__label fw-medium text-nowrap">Apple Podcast</p>
                   </div>
                 </a>
-              </div>
 
-              <div class="col-6">
                 <a href="{{site.sources.spotify}}" target="_blank" class="logo-badge text-body-emphasis">
-                  <div class="d-flex align-items-center column-gap-3">
+                  <div class="d-flex align-items-center column-gap-3 column-gap-lg-4 w-100">
                     <svg class="section-text__icon dark-d-none">
                       <use xlink:href="{{baseUrl}}/images/spotify.svg#spotify"></use>
                     </svg>
                     <svg class="section-text__icon light-d-none">
                       <use xlink:href="{{baseUrl}}/images/spotify-alt.svg#spotify-alt"></use>
                     </svg>
-                    <p class="mb-0">Spotify</p>
+                    <p class="mb-0 section-text__label fw-medium text-nowrap">Spotify</p>
                   </div>
                 </a>
-              </div>
 
-              <div class="col-6">
                 <a href="{{site.sources.youtube}}" target="_blank" class="logo-badge text-body-emphasis">
-                  <div class="d-flex align-items-center column-gap-3">
+                  <div class="d-flex align-items-center column-gap-3 column-gap-lg-4 w-100">
                     <svg class="section-text__icon">
                       <use xlink:href="{{baseUrl}}/images/youtube-music.svg#youtube-music"></use>
                     </svg>
-                    <p class="mb-0">YouTube</p>
+                    <p class="mb-0 section-text__label fw-medium text-nowrap">YouTube</p>
                   </div>
                 </a>
-              </div>
             </div>
-
-            <h4 class="fw-medium mb-3">{{site.builder_id.title}}</h4>
-
-            <p class="mb-0">{{site.builder_id.text}}</p>
-
-            <div class="mt-5">
-              <a href="{{site.builder_id.url}}" target="_blank" class="btn bg-dark-subtle text-dark-emphasis hover-gradient-1">{{site.builder_id.signup}}</a>
-            </div>
-
           </div>
         </div>
       </div>

@@ -2,15 +2,15 @@
 # this one is replaced by the --base-url parameter at generation time
 # baseUrl: "https://francais.podcast.go-aws.com/web"
 
-name: "Le podcast 🎙️ AWS ☁️ en 🇫🇷"
-description: "Restez informé des dernières actualités et des insights AWS pour les développeurs, où que vous soyez, quand vous le souhaitez."
+name: "Le cloud en français"
+description: "Restez informé des dernières actualités et des meilleures pratiques du cloud pour les développeurs, où que vous soyez, quand vous le souhaitez."
 language: "fr"
 dark_mode: "Mode sombre"
 
 # data appearing in the footer
-copyright_year: "2019-2026"
+copyright_legacy: "© 2019-2026 Amazon Web Services, Inc. or its affiliates. All rights reserved."
+copyright_current: "© 2027 Stormacq Consulting. All rights reserved."
 french_podcast_url: "https://podcast.stormacq.net"
-developers_podcast_url: "https://developers.podcast.go-aws.com"
 youtube: "https://www.youtube.com/playlist?list=PLZ_TUMnTqfu9lG7nh_3VHJ1iM2q9grWvd"
 linkedin: "https://www.linkedin.com/in/sebastienstormacq/"
 instagram: "https://www.instagram.com/sebsto"
@@ -27,14 +27,9 @@ sources:
 
 podcast_description: 
    title: "C'est quoi ?"
-   subtitle: "Tout ce qui compte pour les développeurs cloud."
-   text: "Le podcast 🎙️ AWS ☁️ en 🇫🇷 est votre source d'information incontournable pour tout ce qui concerne le développement et déploiement sur AWS. Il offre des perscpectives, des conseils et des mises à jour pour les professionels de tous niveaux. Animé par des experts de la communauté AWS, chaque épisode explore en profondeur les derniers outils, les meilleures pratiques et des histoires de réussite pour vous aider à concevoir, innover et évoluer en toute confiance sur le cloud AWS. Que vous vous intéressiez à l'architecture serverless, au machine learning ou aux stratégies DevOps, ce podcast vous tient informé et inspiré grâce à des conseils pratiques et des discussions captivantes. Abonnez-vous et restez à la pointe dans le monde en constante évolution du développement cloud !"
+   subtitle: "Tout ce qui compte pour les développeurs AWS."
+   text: "Le cloud en français parle avant tout d'AWS : c'est votre source d'information incontournable pour tout ce qui concerne le développement et le déploiement sur le cloud d'Amazon Web Services. Il offre des perspectives, des conseils et des mises à jour pour les professionnels de tous niveaux. Animé par des experts de la communauté, chaque épisode explore en profondeur les derniers outils, les meilleures pratiques et des histoires de réussite pour vous aider à concevoir, innover et évoluer en toute confiance sur le cloud. Que vous vous intéressiez à l'architecture serverless, au machine learning ou aux stratégies DevOps, ce podcast vous tient informé et inspiré grâce à des conseils pratiques et des discussions captivantes. Abonnez-vous et restez à la pointe dans le monde en constante évolution du développement cloud !"
 
-builder_id:
-  url: "https://profile.aws.amazon.com/"
-  title: "Votre Builder ID"
-  text: "Un AWS Builder ID vous permet d'accéder à un profil personnel distinct de vos comptes AWS habituels. Il offre un accès privé gratuit à Amazon Q Developer et Code Catalyst, à plus de 600 cours gratuits sur Skill Builder, à des ressources communautaires, et bien plus encore. Conçu pour vous accompagner dans la réalisation de vos objectifs, votre AWS Builder ID est l'endroit idéal pour développer vos compétences, expérimenter sans risque et enrichir votre connaissance de la suite AWS"
-  signup: "Créez votre Builder ID"
 
 # episodes.mustache
 episodes:

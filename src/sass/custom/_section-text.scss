@@ -1,19 +1,58 @@
 .section-text {
+  .section-text__heading {
+    margin: 0 0 1.5rem;
+    line-height: 1.2;
+  }
+  .section-text__lead {
+    margin: 0 0 1rem;
+    line-height: 1.4;
+  }
   .logo-badge {
     transition: all 0.3s ease;
     text-decoration: none;
     outline: 0;
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
 
     &:hover,
     &:focus,
     &:active {
       text-decoration: underline;
+      background-color: var(--bs-tertiary-bg);
     }
   }
 
   .section-text__icon {
     flex-shrink: 0;
-    width: 4rem;
-    height: 4rem;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .section-text__label {
+    font-size: 1.25rem;
+  }
+  .section-text__tiles {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  // Two columns: the tile list takes the height of the left text block
+  // (flex-basis 0 so tiles never make the row taller than the text).
+  @media (min-width: 992px) {
+    .section-text__sources {
+      display: flex;
+      flex-direction: column;
+    }
+    .section-text__tiles {
+      flex: 1 1 0;
+      min-height: 0;
+    }
+    .logo-badge {
+      flex: 1 1 0;
+      min-height: 4.5rem;
+      max-height: 8rem;
+    }
   }
 }

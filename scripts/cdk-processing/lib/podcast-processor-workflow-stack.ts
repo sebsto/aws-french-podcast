@@ -125,7 +125,7 @@ exports.handler = async (event) => {
     console.log('Successfully fetched transcript, length:', transcriptText.length);
 
     // Prepare the prompt for Bedrock
-    const prompt = \`Tu es le producteur du podcast AWS en français. Analyse cette transcription d'épisode:
+    const prompt = \`Tu es le producteur du podcast Le cloud en français. Analyse cette transcription d'épisode:
 
 \${transcriptText}
 

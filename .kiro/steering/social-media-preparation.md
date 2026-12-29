@@ -49,7 +49,7 @@ For episode `{N}`, read these files to understand the content:
   ```bash
   aws s3 cp s3://podcast-stormacq-net/awsfr/img/{N}.png /tmp/{N}.png --profile podcast --region eu-central-1
   ```
-- **Alt text** : "Épisode {N} du podcast AWS en français" (unless the user specifies something else)
+- **Alt text** : "Épisode {N} du podcast « Le cloud en français »" (unless the user specifies something else)
 - **Format notes** :
   - LinkedIn and Mastodon accept PNG directly (max 16 MB)
   - Bluesky requires JPG/PNG under 1 MB — compress if needed:
@@ -73,7 +73,7 @@ Generate `toucan/contents/episodes/{N}/social_media.md` with this structure:
 
 ```
 Image pour tous les réseaux : {N}.png (S3 : s3://podcast-stormacq-net/awsfr/img/{N}.png)
-Alt text : Épisode {N} du podcast AWS en français
+Alt text : Épisode {N} du podcast « Le cloud en français »
 
 ---
 
@@ -109,7 +109,7 @@ Post BlueSky #2 (reply, {X} chars)
 ## Content Guidelines
 
 ### LinkedIn post #1 (main post, with image)
-- Start with `le podcast 🎙 AWS ☁️ en 🇫🇷`
+- Start with `🎙 Le cloud en français` (the name itself has no emojis; the leading 🎙 is decoration)
 - Highlight the main topic of the episode with a short paragraph explaining what it is and why it matters
 - If there's a guest, mention their name and role
 - List other topics covered with `→` bullet points
@@ -119,7 +119,7 @@ Post BlueSky #2 (reply, {X} chars)
 - Direct link to the episode: `https://podcast.stormacq.net/awsfr/episodes/{N}/index.html`
 - List all podcast platforms:
   ```
-  🎧 Retrouvez tous les épisodes du  podcast 🎙 AWS ☁️ en 🇫🇷 👉
+  🎧 Retrouvez tous les épisodes du podcast Le cloud en français 👉
 
   Amazon Music : https://sebs.to/paef_amzn
   Spotify : https://sebs.to/paef_spot
@@ -131,7 +131,7 @@ Post BlueSky #2 (reply, {X} chars)
 - Add relevant hashtags: `#AWS #Cloud #Podcast` + topic-specific ones
 
 ### Mastodon post #1 (main post, with image)
-- Start with `le podcast 🎙 AWS ☁️ en 🇫🇷`
+- Start with `🎙 Le cloud en français` (the name itself has no emojis; the leading 🎙 is decoration)
 - Concise summary of the main topic (1-2 lines)
 - Brief mention of other topics
 - End with `Dispo dans toutes les apps de podcast (lien dans la 🧵👇)`

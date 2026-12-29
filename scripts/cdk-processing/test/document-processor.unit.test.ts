@@ -28,7 +28,7 @@ describe('Document Processor Lambda - Unit Tests', () => {
       results: {
         transcripts: [
           {
-            transcript: 'Bonjour et bienvenue dans ce nouvel épisode du podcast AWS en français. Aujourd\'hui, nous allons parler de AWS Tech Alliance avec Pierre Tschirhart.'
+            transcript: 'Bonjour et bienvenue dans ce nouvel épisode du podcast Le cloud en français. Aujourd\'hui, nous allons parler de AWS Tech Alliance avec Pierre Tschirhart.'
           }
         ],
         items: [

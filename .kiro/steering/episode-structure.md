@@ -2,11 +2,11 @@
 inclusion: always
 ---
 
-# Podcast AWS en Français - Guide de Production
+# Le cloud en français - Guide de Production
 
 ## Overview
 
-Ce document décrit l'ensemble du workflow de production du podcast AWS en français : structure des fichiers, métadonnées, et publication sur les réseaux sociaux.
+Ce document décrit l'ensemble du workflow de production du podcast « Le cloud en français » : structure des fichiers, métadonnées, et publication sur les réseaux sociaux.
 
 ## Episode Structure
 
