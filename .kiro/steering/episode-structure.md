@@ -209,6 +209,22 @@ An episode whose `publication` date is in the future can be pushed to `main` and
 - Never announce the episode (social media posts, newsletter) before its publication date.
 - Podcast apps only see the episode once it appears in `feed.xml`, which requires a site rebuild after the publication date. The pipeline is rebuilt automatically every Friday at 05:00 UTC (06:00 CET) by the EventBridge schedule `french-podcast-friday-pipeline`. Episodes are published on Fridays at 04:00 +0100 (03:00 UTC), so the Friday rebuild publishes them. There is no Wednesday rebuild anymore.
 
+### Pre-publication verification checklist (episode N)
+
+Run this when asked "check that episode N is ready" (all read-only; always write `--profile podcast --region eu-central-1` literally on every aws command, do not put them in a zsh variable, it will not word-split):
+
+1. **Frontmatter** in `toucan/contents/episodes/{N}/index.md`: title, description, `episode`, `duration`, `size`, `file: "{N}.mp3"`, `social-background: "{N}.png"`, `category: "podcasts"`, `publication` (future date, Friday 04:00 +0100), `author`, guests, links.
+2. **Size and duration match the real MP3**: `size` equals the S3 object's `ContentLength` and the local file size (`aws s3api head-object --bucket podcast-stormacq-net --key awsfr/media/{N}.mp3 ...`); `duration` equals `afinfo <mp3> | grep "estimated duration"` (seconds, rounded to HH:MM:SS).
+3. **S3 objects exist** under `awsfr/`: `media/{N}.mp3` (ContentType `audio/mpeg`) and in `img/`: `{N}`, `{N}-bannerv`, `{N}-bannerh`, each in `.png` (`image/png`) and `.webp` (`image/webp`). That is 7 objects. (`aws s3 ls s3://podcast-stormacq-net/awsfr/img/ ... | grep " {N}[.-]"`.)
+4. **Site deployed**: latest `FrenchPodcastPipeline` execution Succeeded and its source commit contains the episode (`aws codepipeline get-pipeline-state --name FrenchPodcastPipeline ...`); `https://podcast.stormacq.net/awsfr/episodes/{N}/` returns 200.
+5. **Still hidden if future-dated**: `feed.xml` and `/awsfr/episodes/` do not contain `episodes/{N}`.
+6. **Direct media reachable**: `curl -sI https://podcast.stormacq.net/awsfr/media/{N}.mp3` returns 200, `audio/mpeg`, same content-length.
+7. **Rebuild will happen**: Scheduler `french-podcast-friday-pipeline` is ENABLED with `cron(0 5 ? * FRI *)` (`aws scheduler get-schedule --name french-podcast-friday-pipeline ...`), and the publication date is a Friday before 05:00 UTC.
+8. **Social media content**: `toucan/contents/episodes/{N}/social_media.md` exists (see social-media-preparation). Not needed for the site, needed before announcing.
+9. **Transcript** (`text/{N}-transcribe.json`) is not required for publication: automatic transcription is not deployed and recent episodes (382, 383, 384) have none.
+
+Report each item as OK / missing / mismatch.
+
 ## Episode Publishing Workflow
 
 1. **Upload MP3 and images**: Run `scripts/upload_episode.sh {episode}` (uploads from `/Users/sst/kDrive/work/podcast/`, see "Publishing Media Files" above)
