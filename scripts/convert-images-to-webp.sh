@@ -12,8 +12,8 @@ set -e
 # Configuration
 PROFILE="podcast"
 REGION="eu-central-1"
-BUCKET="aws-french-podcast-media"
-IMG_PREFIX="img/"
+BUCKET="podcast-stormacq-net"
+IMG_PREFIX="awsfr/img/"
 WORK_DIR="./webp-conversion-temp"
 WEBP_QUALITY=80  # Good balance for mobile: high quality, strong compression
 REPORT_FILE="webp-conversion-report.txt"

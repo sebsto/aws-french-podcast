@@ -131,7 +131,7 @@ aws s3 cp s3://podcast-stormacq-net/awsfr/text/378-transcribe.json . --profile p
 
 ### Uploading Episode Files
 
-Use the upload script:
+Use the upload script (add `--dryrun` to preview):
 
 ```bash
 scripts/upload_episode.sh 378
@@ -152,9 +152,57 @@ aws s3 cp 378-bannerh.png s3://podcast-stormacq-net/awsfr/img/ --profile podcast
 aws s3 cp 378-bannerv.png s3://podcast-stormacq-net/awsfr/img/ --profile podcast --region eu-central-1
 ```
 
+## Publishing Media Files for Episode N (S3)
+
+When the user says "publish the media files for episode N to S3" (or similar), do this with no further questions. Use the AWS CLI with `--profile podcast --region eu-central-1` (never the MCP AWS server). If the CLI reports expired credentials, run `aws sso login --profile podcast` and retry.
+
+### Local source folder
+
+- **Root**: `/Users/sst/kDrive/work/podcast/` (the old `~/kDrive/work/AWS/Podcast` path is obsolete)
+- **Episode folder**: a subfolder whose name starts with the episode number. It is either just `{N}` (e.g. `384/`) or `{N} - <title>` (e.g. `380 - ete 2026 - 6/`). Find it with `ls /Users/sst/kDrive/work/podcast/ | grep "^{N}"`.
+- The folder also holds working files that must NOT be uploaded: `.pxd`, `.logicx`, `.wav`, `.txt`, stray renamed PNGs. Upload only the files listed below.
+
+### Files to upload
+
+| Local file | S3 key | Content type |
+|------------|--------|--------------|
+| `{N}.mp3` | `awsfr/media/{N}.mp3` | audio/mpeg |
+| `{N}.png`, `{N}-bannerh.png`, `{N}-bannerv.png` | `awsfr/img/<same name>` | image/png (default) |
+| `{N}.webp`, `{N}-bannerh.webp`, `{N}-bannerv.webp` | `awsfr/img/<same name>` | `image/webp` (must be set explicitly) |
+
+### Steps
+
+1. Run `scripts/upload_episode.sh {N} --dryrun` and check the listed uploads (it locates the folder, finds the files with `find -maxdepth 2`, and warns about missing variants).
+2. Run `scripts/upload_episode.sh {N}`. Missing image variants are skipped with a warning. A missing MP3 aborts the script.
+3. Verify:
+   ```bash
+   aws s3 ls s3://podcast-stormacq-net/awsfr/media/{N}.mp3 --profile podcast --region eu-central-1
+   aws s3 ls s3://podcast-stormacq-net/awsfr/img/ --profile podcast --region eu-central-1 | grep " {N}"
+   ```
+   Expected: 1 MP3 and up to 6 image files (3 PNG + 3 WebP). Report any variant that was missing locally.
+4. No CloudFront invalidation is needed for new media files. Do not invalidate or deploy the site unless asked.
+
+Manual equivalent (per file):
+
+```bash
+aws s3 cp "{folder}/{N}.mp3" s3://podcast-stormacq-net/awsfr/media/ --content-type audio/mpeg --profile podcast --region eu-central-1
+aws s3 cp "{folder}/{N}.webp" s3://podcast-stormacq-net/awsfr/img/ --content-type image/webp --profile podcast --region eu-central-1
+```
+
+### Frontmatter values computed from the MP3
+
+If `toucan/contents/episodes/{N}/index.md` has `size: 0` or `duration: "00:00:00"`, fill them from the local MP3:
+
+```bash
+stat -f%z "{folder}/{N}.mp3"                                   # size, in bytes
+ffprobe -v error -show_entries format=duration -of csv=p=0 "{folder}/{N}.mp3"   # seconds, convert to HH:MM:SS
+```
+
+(Alternatively, `aws s3 ls` shows the size of the uploaded file.)
+
 ## Episode Publishing Workflow
 
-1. **Upload MP3 and images**: Run `scripts/upload_episode.sh {episode}` (uploads from local podcast folder)
+1. **Upload MP3 and images**: Run `scripts/upload_episode.sh {episode}` (uploads from `/Users/sst/kDrive/work/podcast/`, see "Publishing Media Files" above)
 2. **Create Metadata**: Create `toucan/contents/episodes/{episode}/index.md` with frontmatter
 3. **Push to GitHub**: `git push` triggers the CodePipeline which builds and deploys the site
 4. **Verify**: Check `https://podcast.stormacq.net/awsfr/episodes/{episode}/` and the RSS feed

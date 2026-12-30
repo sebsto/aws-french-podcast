@@ -2,12 +2,16 @@
 set -e
 # set -x
 
-# Usage : upload_episode.sh <episode_id>
+# Usage : upload_episode.sh <episode_id> [--dryrun]
+# Uploads {N}.mp3 and the images ({N}, {N}-bannerv, {N}-bannerh in PNG + WebP)
+# from /Users/sst/kDrive/work/podcast/ (episode files are in a subfolder such as "384" or "380 - ete 2026 - 6")
+# to s3://podcast-stormacq-net/awsfr/{media,img}/ with the AWS profile "podcast" (account 226945380156).
+# If credentials expired : aws sso login --profile podcast
 
 # check episode id is provided
 if [ -z "$1" ];
 then
-	echo "Usage : upload_episode.sh <episode_id>"
+	echo "Usage : upload_episode.sh <episode_id> [--dryrun]"
 	exit -1
 fi
 
@@ -15,9 +19,12 @@ PODCAST_BUCKET=podcast-stormacq-net
 MEDIA_PREFIX=awsfr/media
 IMG_PREFIX=awsfr/img
 
-# LOCAL_PODCAST=~/Documents/amazon/te/2025/10\ -\ podcast\ FR
-# LOCAL_PODCAST=~/Library/CloudStorage/OneDrive-amazon.com/te/2026/10\ -\ podcast
-LOCAL_PODCAST=~/kDrive/work/AWS/Podcast
+LOCAL_PODCAST=~/kDrive/work/podcast
+DRYRUN=""
+if [ "$2" = "--dryrun" ];
+then
+    DRYRUN="--dryrun"
+fi
 
 # check dependency on jq
 which jq > /dev/null
@@ -35,19 +42,8 @@ then
     exit -1
 fi
 
-# force user authentication 
-# mwinit --fido2
-
-# PODCAST_ACCOUNT=533267385481
-# ACCOUNT_ROLE=Admin
-# CREDENTIALS=$(curl -s -b ~/.midway/cookie -c ~/.midway/cookie -L -X POST --header "X-Amz-Target: IsengardService.GetAssumeRoleCredentials" --header "Content-Encoding: amz-1.0" --header "Content-Type: application/json; charset=UTF-8" -d "{\"AWSAccountID\": \"$PODCAST_ACCOUNT\", \"IAMRoleName\":\"$ACCOUNT_ROLE\"}" https://isengard-service.amazon.com | jq -r '.AssumeRoleResult |fromjson | .credentials')
-
-# export AWS_ACCESS_KEY_ID="$(echo "$credentials" | jq -r '.accessKeyId')";
-# export AWS_SESSION_TOKEN="$(echo "$credentials" | jq -r '.sessionToken')";
-# export AWS_SECRET_ACCESS_KEY="$(echo "$credentials" | jq -r '.secretAccessKey')";
-
 # check if media file exists 
-FILE=$(find "$LOCAL_PODCAST" -name $1.mp3)
+FILE=$(find "$LOCAL_PODCAST" -maxdepth 2 -name $1.mp3)
 
 if [ -z "$FILE" ];
 then
@@ -56,7 +52,7 @@ then
 fi
 
 echo Uploading $1.mp3
-aws --profile podcast --region eu-central-1 s3 cp "$FILE" s3://$PODCAST_BUCKET/$MEDIA_PREFIX/$1.mp3
+aws --profile podcast --region eu-central-1 s3 cp $DRYRUN "$FILE" s3://$PODCAST_BUCKET/$MEDIA_PREFIX/$1.mp3 --content-type audio/mpeg
 
 upload_episode_image() {
     local base_name="$1"
@@ -69,31 +65,25 @@ upload_episode_image() {
     fi
 
     # Find PNG file
-    PNG_FILE=$(find "$LOCAL_PODCAST" -name "$png_file_name")
+    PNG_FILE=$(find "$LOCAL_PODCAST" -maxdepth 2 -name "$png_file_name")
 
     if [ -z "$PNG_FILE" ]; then
-        echo "Error: PNG file $png_file_name does not exist in $LOCAL_PODCAST."
-        return 1
+        echo "Warning: PNG file $png_file_name does not exist in $LOCAL_PODCAST, skipped."
+    else
+        echo "Uploading $png_file_name"
+        aws --profile podcast --region eu-central-1 s3 cp $DRYRUN "$PNG_FILE" "s3://$PODCAST_BUCKET/$IMG_PREFIX/"
     fi
 
     # Find WebP file
-    WEBP_FILE=$(find "$LOCAL_PODCAST" -name "$webp_file_name")
-
+    WEBP_FILE=$(find "$LOCAL_PODCAST" -maxdepth 2 -name "$webp_file_name")
     if [ -z "$WEBP_FILE" ]; then
-        echo "Error: WebP file $webp_file_name does not exist in $LOCAL_PODCAST."
-        echo "Please convert PNG to WebP before uploading."
-        return 1
+        echo "Warning: WebP file $webp_file_name does not exist in $LOCAL_PODCAST, skipped (convert PNG to WebP first)."
+    else
+        # WebP needs an explicit content-type
+        echo "Uploading $webp_file_name"
+        aws --profile podcast --region eu-central-1 s3 cp $DRYRUN "$WEBP_FILE" "s3://$PODCAST_BUCKET/$IMG_PREFIX/" --content-type "image/webp"
     fi
-
-    # Upload PNG
-    echo "Uploading $png_file_name"
-    aws --profile podcast --region eu-central-1 s3 cp "$PNG_FILE" "s3://$PODCAST_BUCKET/$IMG_PREFIX/"
-    
-    # Upload WebP with correct content-type
-    echo "Uploading $webp_file_name"
-    aws --profile podcast --region eu-central-1 s3 cp "$WEBP_FILE" "s3://$PODCAST_BUCKET/$IMG_PREFIX/" --content-type "image/webp"
-    
-    return $?
+    return 0
 }
 
 # upload square image

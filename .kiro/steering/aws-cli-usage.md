@@ -66,6 +66,7 @@ aws s3 ls s3://aws-french-podcast-media/media/ --profile podcast --region eu-cen
 - **S3 Prefix**: awsfr/ (all content lives under this prefix)
 - **CloudFront Distribution**: d3opuvqnq5rtvu.cloudfront.net (ID: EO6GCHTJJJV6D)
 - **Domain**: podcast.stormacq.net
+- **Local media folder**: /Users/sst/kDrive/work/podcast/ (one subfolder per episode, see episode-structure.md)
 
 ## S3 Bucket Layout
 
