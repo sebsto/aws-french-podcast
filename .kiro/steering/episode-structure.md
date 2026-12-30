@@ -172,8 +172,8 @@ When the user says "publish the media files for episode N to S3" (or similar), d
 
 ### Steps
 
-1. Run `scripts/upload_episode.sh {N} --dryrun` and check the listed uploads (it locates the folder, finds the files with `find -maxdepth 2`, and warns about missing variants).
-2. Run `scripts/upload_episode.sh {N}`. Missing image variants are skipped with a warning. A missing MP3 aborts the script.
+1. Run `scripts/upload_episode.sh {N} --dryrun` and check the listed uploads (it locates the folder, finds the files with `find -maxdepth 2`, and aborts before uploading anything if any of the 7 files is missing).
+2. Run `scripts/upload_episode.sh {N}`. If any file (MP3, or PNG/WebP of the square image, bannerv, bannerh) is missing, the script lists them and exits with nothing uploaded.
 3. Verify:
    ```bash
    aws s3 ls s3://podcast-stormacq-net/awsfr/media/{N}.mp3 --profile podcast --region eu-central-1
