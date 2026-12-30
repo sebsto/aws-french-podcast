@@ -39,7 +39,7 @@ export class PodcastKnowledgeBaseStack extends cdk.Stack {
     // Due to CloudFormation limitations with S3 Vectors and data source recreation,
     // the following resources must be created manually BEFORE deploying this stack:
     //
-    // 1. S3 Vector Bucket: french-podcast-kb-vectors-533267385481
+    // 1. S3 Vector Bucket: french-podcast-kb-vectors-226945380156
     // 2. Vector Index: podcast-kb-vector-index (with non-filterable metadata keys)
     // 3. Data Source: CVHXBD68AY (managed outside CloudFormation)
     //

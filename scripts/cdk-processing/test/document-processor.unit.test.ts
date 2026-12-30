@@ -24,7 +24,7 @@ describe('Document Processor Lambda - Unit Tests', () => {
   describe('Sample Transcription JSON (Episode 341)', () => {
     const sampleTranscriptionJSON = {
       jobName: 'episode-341',
-      accountId: '533267385481',
+      accountId: '226945380156',
       results: {
         transcripts: [
           {

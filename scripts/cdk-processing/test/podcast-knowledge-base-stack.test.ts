@@ -10,7 +10,7 @@ describe('Podcast Knowledge Base Stack', () => {
 
   beforeEach(() => {
     app = new cdk.App();
-    const env = { account: '533267385481', region: 'eu-central-1' };
+    const env = { account: '226945380156', region: 'eu-central-1' };
     
     // Create a mock SNS topic for testing
     const mockStack = new cdk.Stack(app, 'MockStack', { env });

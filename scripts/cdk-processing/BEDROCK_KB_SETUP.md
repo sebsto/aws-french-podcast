@@ -9,7 +9,7 @@ This guide provides instructions for manually creating the S3 Vectors infrastruc
 ## Prerequisites
 
 - AWS CLI configured with the `podcast` profile
-- Access to AWS account 533267385481
+- Access to AWS account 226945380156
 - Region: eu-central-1
 
 ## Step 1: Create S3 Vector Bucket
@@ -19,7 +19,7 @@ S3 Vector Buckets are a specialized type of S3 bucket designed for storing vecto
 ```bash
 # Create the vector bucket
 aws s3vectors create-vector-bucket \
-  --vector-bucket-name french-podcast-kb-vectors-533267385481 \
+  --vector-bucket-name french-podcast-kb-vectors-226945380156 \
   --encryption-configuration EncryptionType=SSE-S3 \
   --profile podcast \
   --region eu-central-1
@@ -28,8 +28,8 @@ aws s3vectors create-vector-bucket \
 **Expected Output:**
 ```json
 {
-    "VectorBucketArn": "arn:aws:s3vectors:eu-central-1:533267385481:bucket/french-podcast-kb-vectors-533267385481",
-    "VectorBucketName": "french-podcast-kb-vectors-533267385481"
+    "VectorBucketArn": "arn:aws:s3vectors:eu-central-1:226945380156:bucket/french-podcast-kb-vectors-226945380156",
+    "VectorBucketName": "french-podcast-kb-vectors-226945380156"
 }
 ```
 
@@ -40,7 +40,7 @@ The vector index stores and organizes the vector embeddings within the vector bu
 ```bash
 # Create the vector index
 aws s3vectors create-index \
-  --vector-bucket-name french-podcast-kb-vectors-533267385481 \
+  --vector-bucket-name french-podcast-kb-vectors-226945380156 \
   --index-name podcast-kb-vector-index \
   --dimension 1024 \
   --data-type float32 \
@@ -57,9 +57,9 @@ aws s3vectors create-index \
 **Expected Output:**
 ```json
 {
-    "IndexArn": "arn:aws:s3vectors:eu-central-1:533267385481:bucket/french-podcast-kb-vectors-533267385481/index/podcast-kb-vector-index",
+    "IndexArn": "arn:aws:s3vectors:eu-central-1:226945380156:bucket/french-podcast-kb-vectors-226945380156/index/podcast-kb-vector-index",
     "IndexName": "podcast-kb-vector-index",
-    "VectorBucketName": "french-podcast-kb-vectors-533267385481"
+    "VectorBucketName": "french-podcast-kb-vectors-226945380156"
 }
 ```
 
@@ -75,13 +75,13 @@ aws s3vectors list-vector-buckets \
 
 # List indexes in the vector bucket
 aws s3vectors list-indexes \
-  --vector-bucket-name french-podcast-kb-vectors-533267385481 \
+  --vector-bucket-name french-podcast-kb-vectors-226945380156 \
   --profile podcast \
   --region eu-central-1
 
 # Get index details
 aws s3vectors get-index \
-  --vector-bucket-name french-podcast-kb-vectors-533267385481 \
+  --vector-bucket-name french-podcast-kb-vectors-226945380156 \
   --index-name podcast-kb-vector-index \
   --profile podcast \
   --region eu-central-1
@@ -109,8 +109,8 @@ The CDK stack will:
 
 Save these ARNs for reference:
 
-- **Vector Bucket ARN**: `arn:aws:s3vectors:eu-central-1:533267385481:bucket/french-podcast-kb-vectors-533267385481`
-- **Vector Index ARN**: `arn:aws:s3vectors:eu-central-1:533267385481:bucket/french-podcast-kb-vectors-533267385481/index/podcast-kb-vector-index`
+- **Vector Bucket ARN**: `arn:aws:s3vectors:eu-central-1:226945380156:bucket/french-podcast-kb-vectors-226945380156`
+- **Vector Index ARN**: `arn:aws:s3vectors:eu-central-1:226945380156:bucket/french-podcast-kb-vectors-226945380156/index/podcast-kb-vector-index`
 
 ### Immutable Configuration
 
@@ -138,14 +138,14 @@ To delete the resources (WARNING: This will delete all vector data):
 ```bash
 # Delete the vector index first
 aws s3vectors delete-index \
-  --vector-bucket-name french-podcast-kb-vectors-533267385481 \
+  --vector-bucket-name french-podcast-kb-vectors-226945380156 \
   --index-name podcast-kb-vector-index \
   --profile podcast \
   --region eu-central-1
 
 # Then delete the vector bucket
 aws s3vectors delete-vector-bucket \
-  --vector-bucket-name french-podcast-kb-vectors-533267385481 \
+  --vector-bucket-name french-podcast-kb-vectors-226945380156 \
   --profile podcast \
   --region eu-central-1
 ```

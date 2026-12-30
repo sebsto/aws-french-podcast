@@ -13,7 +13,7 @@ The infrastructure is organized into four separate stacks:
 
 ## Configuration
 
-- **Target Account**: 533267385481
+- **Target Account**: 226945380156
 - **Target Region**: eu-central-1
 - **AWS Profile**: podcast (use `--profile podcast` for deployment)
 - **Existing S3 Bucket**: aws-french-podcast-media

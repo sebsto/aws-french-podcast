@@ -28,7 +28,7 @@ describe('EventBridge Integration Test', () => {
   // Test transcription data
   const testTranscriptionJSON = {
     jobName: `episode-${testEpisodeNumber}`,
-    accountId: '533267385481',
+    accountId: '226945380156',
     results: {
       transcripts: [
         {

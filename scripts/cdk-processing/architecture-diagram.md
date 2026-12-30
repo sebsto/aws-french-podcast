@@ -165,7 +165,7 @@ graph TB
 
 ## Configuration
 
-- **Target Account**: 533267385481
+- **Target Account**: 226945380156
 - **Target Region**: eu-central-1
 - **S3 Bucket**: aws-french-podcast-media (existing)
 - **Email Notifications**: stormacq@amazon.com

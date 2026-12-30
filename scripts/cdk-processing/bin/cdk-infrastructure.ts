@@ -7,9 +7,9 @@ import { PodcastKnowledgeBaseStack } from '../lib/podcast-knowledge-base-stack';
 
 const app = new cdk.App();
 
-// Environment configuration for eu-central-1 and account 533267385481
+// Environment configuration for eu-central-1 and account 226945380156
 const env = {
-  account: '533267385481',
+  account: '226945380156',
   region: 'eu-central-1'
 };
 
