@@ -200,6 +200,15 @@ ffprobe -v error -show_entries format=duration -of csv=p=0 "{folder}/{N}.mp3"   
 
 (Alternatively, `aws s3 ls` shows the size of the uploaded file.)
 
+### Scheduled (future-dated) episodes
+
+An episode whose `publication` date is in the future can be pushed to `main` and deployed ahead of time. This is expected and intended:
+
+- The episode is **not** listed on the home page / episode list (`index.html`) and **not** in `feed.xml` until its publication date.
+- Its page (`/awsfr/episodes/{N}/`) and its media (`/awsfr/media/{N}.mp3`, `/awsfr/img/{N}*.png|webp`) are reachable by anyone who knows the URL. This is accepted: do NOT remove the page or the S3 files, and do NOT warn the user about it as a problem.
+- Never announce the episode (social media posts, newsletter) before its publication date.
+- Podcast apps only see the episode once it appears in `feed.xml`, which happens through the normal site rebuild on or after the publication date.
+
 ## Episode Publishing Workflow
 
 1. **Upload MP3 and images**: Run `scripts/upload_episode.sh {episode}` (uploads from `/Users/sst/kDrive/work/podcast/`, see "Publishing Media Files" above)
