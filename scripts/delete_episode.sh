@@ -11,11 +11,11 @@ then
 	exit -1
 fi
 
-PODCAST_BUCKET=aws-french-podcast-media
-MEDIA_PREFIX=media
-IMG_PREFIX=img
+PODCAST_BUCKET=podcast-stormacq-net
+MEDIA_PREFIX=awsfr/media
+IMG_PREFIX=awsfr/img
 
-LOCAL_PODCAST=~/Documents/amazon/te/2024/10\ -\ podcast\ FR
+LOCAL_PODCAST=~/kDrive/work/podcast
 
 # check dependency on mwinit
 which mwinit > /dev/null
@@ -54,24 +54,24 @@ fi
 
 # check if media file exists 
 echo Checking $1.mp3
-aws --profile podcast s3 ls s3://$PODCAST_BUCKET/$MEDIA_PREFIX/$1.mp3
+aws --profile podcast --region eu-central-1 s3 ls s3://$PODCAST_BUCKET/$MEDIA_PREFIX/$1.mp3
 if [ $? != 0 ];
 then
 	echo "Media file $1.mp3 does not exist in $PODCAST_BUCKET/$MEDIA_PREFIX/"
 	exit -1
 else
 	echo Deleting $1.mp3
-	aws --profile podcast s3 rm s3://$PODCAST_BUCKET/$MEDIA_PREFIX/$1.mp3	
+	aws --profile podcast --region eu-central-1 s3 rm s3://$PODCAST_BUCKET/$MEDIA_PREFIX/$1.mp3	
 fi
 
 # check if image file exists
 echo Checking $1.png
-aws --profile podcast s3 ls s3://$PODCAST_BUCKET/$IMG_PREFIX/$1.png
+aws --profile podcast --region eu-central-1 s3 ls s3://$PODCAST_BUCKET/$IMG_PREFIX/$1.png
 if [ $? != 0 ];
 then
 	echo "Image file $1.png does not exist in $PODCAST_BUCKET/$IMG_PREFIX/"
 	exit -1
 else
 	echo Deleting $1.png
-	aws --profile podcast s3 rm s3://$PODCAST_BUCKET/$IMG_PREFIX/$1.png
+	aws --profile podcast --region eu-central-1 s3 rm s3://$PODCAST_BUCKET/$IMG_PREFIX/$1.png
 fi

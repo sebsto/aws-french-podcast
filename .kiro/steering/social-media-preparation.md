@@ -41,9 +41,9 @@ For episode `{N}`, read these files to understand the content:
 ## Image
 
 - **Local folder (try first)** : `/Users/sst/kDrive/work/podcast/`
-  Images are inside subfolders named `{N} - <episode title>/` (e.g. `380 - ete 2026 - 6/380.png`). List the directory to find the correct subfolder:
+  Images are inside a subfolder named `{N}/` or `{N} - <episode title>/` (e.g. `384/384.png`, `380 - ete 2026 - 6/380.png`). List the directory to find the correct subfolder:
   ```bash
-  ls "/Users/sst/kDrive/work/podcast/" | grep "^{N} "
+  ls "/Users/sst/kDrive/work/podcast/" | grep "^{N}"
   ```
 - **S3 fallback** : `s3://podcast-stormacq-net/awsfr/img/{N}.png`
   ```bash
