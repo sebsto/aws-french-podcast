@@ -207,7 +207,7 @@ An episode whose `publication` date is in the future can be pushed to `main` and
 - The episode is **not** listed on the home page / episode list (`index.html`) and **not** in `feed.xml` until its publication date.
 - Its page (`/awsfr/episodes/{N}/`) and its media (`/awsfr/media/{N}.mp3`, `/awsfr/img/{N}*.png|webp`) are reachable by anyone who knows the URL. This is accepted: do NOT remove the page or the S3 files, and do NOT warn the user about it as a problem.
 - Never announce the episode (social media posts, newsletter) before its publication date.
-- Podcast apps only see the episode once it appears in `feed.xml`, which requires a site rebuild on or after the publication date (check the pipeline schedule in scripts/cdk-build/pipeline).
+- Podcast apps only see the episode once it appears in `feed.xml`, which requires a site rebuild after the publication date. The pipeline is rebuilt automatically every Friday at 05:00 UTC (06:00 CET) by the EventBridge schedule `french-podcast-friday-pipeline`. Episodes are published on Fridays at 04:00 +0100 (03:00 UTC), so the Friday rebuild publishes them. There is no Wednesday rebuild anymore.
 
 ## Episode Publishing Workflow
 
